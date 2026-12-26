@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#172d25">
+  <meta name="description" content="Concept de site vitrine pour Saveur Unique, restaurant à Montréal-Nord. Maquette non officielle préparée par Vitrin Lakay.">
+  <title>Saveur Unique — Le goût d’Haïti à Montréal-Nord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #172d25;
+      --forest-2: #203c31;
+      --cream: #f7f3e9;
+      --paper: #fffdf8;
+      --ink: #1e2822;
+      --muted: #69736b;
+      --gold: #d4a64b;
+      --gold-light: #efd9a7;
+      --red: #ad4938;
+      --line: #e8e1d4;
+      --shadow: 0 24px 70px rgba(20, 35, 28, .14);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --content: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "DM Sans", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .concept-bar {
+      padding: 8px 18px;
+      color: #342713;
+      background: var(--gold-light);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(247, 243, 233, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(23, 45, 37, .08);
+    }
+    .nav-wrap {
+      width: min(var(--content), calc(100% - 48px));
+      min-height: 78px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--forest);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--forest);
+      background: var(--gold);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 25px;
+      font-weight: 800;
+    }
+    .brand-name { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      color: #47554c;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-phone { color: var(--forest); text-decoration: none; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { color: var(--forest); background: var(--gold); box-shadow: 0 8px 20px rgba(212, 166, 75, .22); }
+    .btn-gold:hover { background: #e2b75f; }
+    .btn-outline { color: #fff; border-color: rgba(255,255,255,.35); background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.09); }
+    .mobile-nav { display: none; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(212,166,75,.13), transparent 34%),
+        linear-gradient(115deg, #172d25 0%, #203c31 65%, #294337 100%);
+    }
+    .hero::after {
+      position: absolute;
+      right: -180px;
+      bottom: -320px;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(239,217,167,.12);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 42px rgba(239,217,167,.025), 0 0 0 85px rgba(239,217,167,.02);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(var(--content), calc(100% - 48px));
+      min-height: 590px;
+      margin: auto;
+      padding: 74px 0 82px;
+      display: grid;
+      grid-template-columns: 1fr 1.03fr;
+      align-items: center;
+      gap: 64px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 28px; height: 1px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 570px;
+      margin: 21px 0 20px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(44px, 5.3vw, 72px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -.035em;
+    }
+    h1 span { color: var(--gold-light); font-style: italic; }
+    .hero-copy > p { max-width: 490px; margin-bottom: 29px; color: rgba(255,255,255,.76); font-size: 16px; line-height: 1.8; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 25px; color: rgba(255,255,255,.6); font-size: 11px; letter-spacing: .04em; }
+    .hero-visual { position: relative; min-width: 0; padding: 8px 22px 24px 0; }
+    .hero-photo {
+      position: relative;
+      height: 430px;
+      overflow: hidden;
+      border: 7px solid rgba(255,255,255,.10);
+      border-radius: 210px 210px 26px 26px;
+      background: #6d4e34;
+      box-shadow: 0 28px 70px rgba(0,0,0,.28);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.42)); content: ""; }
+    .photo-stamp {
+      position: absolute;
+      z-index: 2;
+      right: -4px;
+      bottom: 6px;
+      width: 145px;
+      height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 7px solid var(--forest);
+      border-radius: 50%;
+      color: var(--forest);
+      background: var(--gold);
+      text-align: center;
+      transform: rotate(8deg);
+    }
+    .photo-stamp strong { font-family: "Playfair Display", Georgia, serif; font-size: 23px; line-height: 1.05; }
+    .photo-stamp span { max-width: 95px; margin-top: 5px; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-location {
+      position: absolute;
+      left: -30px;
+      bottom: 64px;
+      z-index: 3;
+      max-width: 230px;
+      padding: 15px 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 15px;
+      color: #fff;
+      background: rgba(23,45,37,.92);
+      box-shadow: var(--shadow);
+    }
+    .hero-location small { display: block; margin-bottom: 3px; color: var(--gold-light); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-location b { font-size: 13px; }
+    .image-disclaimer { position: absolute; right: 36px; bottom: 0; max-width: 260px; color: rgba(255,255,255,.58); font-size: 9px; text-align: right; }
+
+    .quick-strip { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .quick-strip-inner {
+      width: min(var(--content), calc(100% - 48px));
+      min-height: 86px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .quick-item { display: flex; align-items: center; gap: 12px; color: var(--forest); }
+    .quick-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: var(--forest); background: #f3e8cf; font-size: 17px; }
+    .quick-item b { display: block; font-size: 12px; }
+    .quick-item small { display: block; color: var(--muted); font-size: 10px; }
+    .quick-divider { width: 1px; height: 34px; background: var(--line); }
+
+    .section { width: min(var(--content), calc(100% - 48px)); margin: auto; padding: 100px 0; }
+    .section-heading { max-width: 650px; margin: 0 auto 44px; text-align: center; }
+    .section-kicker { display: inline-block; margin-bottom: 11px; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin-bottom: 14px; color: var(--forest); font-family: "Playfair Display", Georgia, serif; font-size: clamp(34px, 4vw, 48px); line-height: 1.12; letter-spacing: -.025em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 19px; }
+    .dish-card {
+      overflow: hidden;
+      border: 1px solid rgba(23,45,37,.07);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      box-shadow: 0 10px 28px rgba(35,47,38,.045);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .dish-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .dish-photo { position: relative; height: 205px; overflow: hidden; background: #e8ddca; }
+    .dish-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .dish-card:hover .dish-photo img { transform: scale(1.055); }
+    .dish-photo span { position: absolute; left: 13px; top: 13px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; color: #fff; background: rgba(23,45,37,.77); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .dish-copy { padding: 19px 18px 21px; }
+    .dish-copy h3 { margin-bottom: 7px; color: var(--forest); font-family: "Playfair Display", Georgia, serif; font-size: 21px; line-height: 1.2; }
+    .dish-copy p { min-height: 47px; margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .menu-note { max-width: 780px; margin: 24px auto 0; padding: 13px 16px; border: 1px solid #eadbbc; border-radius: 12px; color: #665638; background: #fbf4e5; font-size: 11px; text-align: center; }
+
+    .about-band { overflow: hidden; color: #fff; background: var(--forest); }
+    .about-inner { width: min(var(--content), calc(100% - 48px)); margin: auto; padding: 76px 0; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 72px; }
+    .about-art { position: relative; height: 310px; overflow: hidden; border-radius: 24px; background: #644d35; }
+    .about-art img { width: 100%; height: 100%; object-fit: cover; }
+    .about-art::after { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.12); border-radius: inherit; content: ""; }
+    .about-copy .section-kicker { color: var(--gold-light); }
+    .about-copy h2 { color: #fff; }
+    .about-copy p { max-width: 520px; margin-bottom: 22px; color: rgba(255,255,255,.72); font-size: 14px; line-height: 1.9; }
+    .food-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .food-tags span { padding: 8px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: #f3e8cf; font-size: 10px; font-weight: 700; }
+
+    .cta-panel {
+      position: relative;
+      overflow: hidden;
+      width: min(var(--content), calc(100% - 48px));
+      margin: 80px auto;
+      padding: 48px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      border-radius: var(--radius-xl);
+      background: #ead6ac;
+    }
+    .cta-panel::after { position: absolute; right: 26%; top: -130px; width: 330px; height: 330px; border: 1px solid rgba(23,45,37,.10); border-radius: 50%; content: ""; box-shadow: 0 0 0 34px rgba(23,45,37,.025), 0 0 0 70px rgba(23,45,37,.02); }
+    .cta-copy, .cta-actions { position: relative; z-index: 1; }
+    .cta-copy small { display: block; margin-bottom: 7px; color: #8b5a29; font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .cta-copy h2 { max-width: 520px; margin-bottom: 0; color: var(--forest); font-size: clamp(29px, 3.4vw, 39px); }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-dark { color: #fff; background: var(--forest); }
+    .btn-dark:hover { background: #264536; }
+    .btn-light { color: var(--forest); border-color: rgba(23,45,37,.25); background: transparent; }
+    .btn-light:hover { background: rgba(255,255,255,.25); }
+
+    .contact-section { padding-top: 18px; }
+    .contact-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 22px; }
+    .contact-card { padding: 34px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
+    .contact-card h3 { margin-bottom: 9px; color: var(--forest); font-family: "Playfair Display", Georgia, serif; font-size: 25px; }
+    .contact-card > p { margin-bottom: 24px; color: var(--muted); font-size: 13px; }
+    .contact-line { display: flex; align-items: flex-start; gap: 13px; margin: 18px 0; }
+    .contact-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 50%; color: var(--forest); background: #f3e8cf; font-size: 15px; }
+    .contact-line small { display: block; margin-bottom: 2px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-line a, .contact-line b { color: var(--forest); text-decoration: none; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+    .map-card { position: relative; min-height: 340px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; border-radius: var(--radius-lg); color: #fff; background: linear-gradient(135deg, rgba(23,45,37,.90), rgba(23,45,37,.67)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85') center/cover; }
+    .map-decoration { position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size: 38px 38px; mask-image: linear-gradient(to bottom, transparent, #000); }
+    .map-pin { position: absolute; top: 36%; left: 49%; width: 58px; height: 58px; display: grid; place-items: center; border: 7px solid rgba(239,217,167,.3); border-radius: 50%; color: var(--forest); background: var(--gold); font-size: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+    .map-card > div:last-child { position: relative; z-index: 1; }
+    .map-card small { color: var(--gold-light); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .map-card h3 { margin: 7px 0 14px; font-family: "Playfair Display", Georgia, serif; font-size: 28px; }
+    .map-card .btn { align-self: flex-start; }
+
+    footer { margin-top: 40px; padding: 28px 24px; color: rgba(255,255,255,.68); background: #10231c; }
+    .footer-inner { width: min(var(--content), 100%); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { color: #fff; font-family: "Playfair Display", Georgia, serif; font-size: 17px; font-weight: 700; }
+    .footer-meta { font-size: 10px; text-align: right; line-height: 1.7; }
+    .footer-meta a { color: var(--gold-light); text-decoration: none; }
+    .legal-note { width: min(var(--content), calc(100% - 48px)); margin: 18px auto 0; color: rgba(255,255,255,.48); font-size: 9px; line-height: 1.7; }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 17px; }
+      .nav-phone { display: none; }
+      .hero-inner { gap: 38px; min-height: 540px; }
+      .hero-photo { height: 380px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .dish-photo { height: 230px; }
+      .about-inner { gap: 40px; }
+    }
+    @media (max-width: 700px) {
+      .concept-bar { font-size: 9px; letter-spacing: .09em; }
+      .nav-wrap { width: min(100% - 32px, var(--content)); min-height: 68px; }
+      .nav-links, .nav-actions { display: none; }
+      .mobile-nav { position: relative; display: block; }
+      .mobile-nav summary { list-style: none; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--forest); cursor: pointer; font-size: 21px; }
+      .mobile-nav summary::-webkit-details-marker { display: none; }
+      .mobile-menu { position: absolute; top: 52px; right: 0; width: 210px; padding: 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+      .mobile-menu a { display: block; padding: 11px 12px; border-radius: 9px; color: var(--forest); text-decoration: none; font-size: 13px; font-weight: 700; }
+      .mobile-menu a:hover { background: var(--cream); }
+      .hero-inner { width: min(100% - 36px, var(--content)); min-height: auto; padding: 58px 0 58px; grid-template-columns: 1fr; gap: 38px; }
+      h1 { max-width: 520px; font-size: clamp(43px, 12vw, 60px); }
+      .hero-copy > p { font-size: 14px; }
+      .hero-visual { width: min(100%, 470px); margin: auto; padding: 0 16px 24px 0; }
+      .hero-photo { height: 340px; border-radius: 180px 180px 22px 22px; }
+      .hero-location { left: -5px; bottom: 46px; }
+      .photo-stamp { right: -5px; width: 118px; height: 118px; border-width: 5px; }
+      .photo-stamp strong { font-size: 19px; }
+      .image-disclaimer { right: 17px; max-width: 190px; font-size: 8px; }
+      .quick-strip-inner { width: min(100% - 36px, var(--content)); padding: 17px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+      .quick-divider { display: none; }
+      .quick-item { gap: 9px; }
+      .quick-icon { width: 34px; height: 34px; flex: 0 0 34px; font-size: 14px; }
+      .quick-item b { font-size: 10px; }
+      .quick-item small { font-size: 9px; }
+      .section { width: min(100% - 36px, var(--content)); padding: 72px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .section-heading p { font-size: 13px; }
+      .menu-grid { gap: 12px; }
+      .dish-photo { height: 145px; }
+      .dish-copy { padding: 14px 13px 16px; }
+      .dish-copy h3 { font-size: 18px; }
+      .dish-copy p { min-height: 62px; font-size: 11px; }
+      .dish-photo span { left: 8px; top: 8px; padding: 5px 7px; font-size: 8px; }
+      .about-inner { width: min(100% - 36px, var(--content)); padding: 65px 0; grid-template-columns: 1fr; gap: 30px; }
+      .about-art { height: 240px; }
+      .cta-panel { width: min(100% - 36px, var(--content)); margin: 60px auto; padding: 32px 25px; flex-direction: column; align-items: flex-start; }
+      .cta-actions { width: 100%; }
+      .cta-actions .btn { flex: 1; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 26px 23px; }
+      .map-card { min-height: 290px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-meta { text-align: left; }
+    }
+    @media (max-width: 390px) {
+      .brand-name { font-size: 18px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .dish-photo { height: 210px; }
+      .dish-copy p { min-height: auto; }
+      .hero-buttons { flex-direction: column; align-items: stretch; }
+      .hero-buttons .btn { width: 100%; }
+      .cta-actions { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">Concept de présentation · Maquette non officielle préparée par Vitrin Lakay</div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Saveur Unique, accueil">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><span class="brand-name">Saveur Unique</span><span class="brand-sub">Cuisine haïtienne</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#specialites">Spécialités</a>
+        <a href="#maison">Notre cuisine</a>
+        <a href="#contact">Nous trouver</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+15145863232">514 586-3232</a>
+        <a class="btn btn-gold" href="https://order.online/business/~11427595/" target="_blank" rel="noopener">Commander en ligne <span aria-hidden="true">↗</span></a>
+      </div>
+      <details class="mobile-nav">
+        <summary aria-label="Ouvrir le menu">☰</summary>
+        <nav class="mobile-menu" aria-label="Navigation mobile">
+          <a href="#specialites">Spécialités</a>
+          <a href="#maison">Notre cuisine</a>
+          <a href="#contact">Nous trouver</a>
+          <a href="tel:+15145863232">Appeler le restaurant</a>
+          <a href="https://order.online/business/~11427595/" target="_blank" rel="noopener">Commander en ligne ↗</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Montréal-Nord · Saveurs haïtiennes</span>
+          <h1>Le goût d’Haïti, <span>près de chez vous.</span></h1>
+          <p>Une cuisine aux saveurs haïtiennes, à découvrir au cœur de Montréal-Nord. Explorez les spécialités et passez votre commande en ligne.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="https://order.online/business/~11427595/" target="_blank" rel="noopener">Commander maintenant <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#specialites">Découvrir les spécialités <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note">Une adresse à découvrir · 10213, boulevard Pie-IX</div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <div style="width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:#e9dfc8;color:#172d25;font-weight:700;text-align:center;padding:16px">Vos photos ici</div>
+          </div>
+          <div class="photo-stamp"><strong>Bon<br>Manje</strong><span>Saveurs d’Haïti</span></div>
+          <div class="hero-location"><small>Retrouvez-nous</small><b>Montréal-Nord, Québec</b></div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-strip" aria-label="Informations principales">
+      <div class="quick-strip-inner">
+        <div class="quick-item"><span class="quick-icon" aria-hidden="true">✦</span><span><b>Saveurs haïtiennes</b><small>Une cuisine aux accents créoles</small></span></div>
+        <span class="quick-divider" aria-hidden="true"></span>
+        <div class="quick-item"><span class="quick-icon" aria-hidden="true">⌖</span><span><b>Montréal-Nord</b><small>10213, boulevard Pie-IX</small></span></div>
+        <span class="quick-divider" aria-hidden="true"></span>
+        <div class="quick-item"><span class="quick-icon" aria-hidden="true">↗</span><span><b>Commande en ligne</b><small>Accès à la plateforme existante</small></span></div>
+        <span class="quick-divider" aria-hidden="true"></span>
+        <div class="quick-item"><span class="quick-icon" aria-hidden="true">☎</span><span><b>Pour nous joindre</b><small>514 586-3232</small></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="specialites">
+      <div class="section-heading">
+        <span class="section-kicker">À découvrir</span>
+        <h2>Quelques incontournables</h2>
+        <p>Un aperçu des spécialités haïtiennes proposées dans cette maquette. La carte définitive pourra présenter les plats, les accompagnements et les prix confirmés par le restaurant.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="dish-card">
+          <div class="dish-photo">
+            <div style="width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:#e9dfc8;color:#172d25;font-weight:700;text-align:center;padding:16px">Vos photos ici</div>
+            <span>Spécialité</span>
+          </div>
+          <div class="dish-copy"><h3>Griot</h3><p>Porc mariné puis frit, traditionnellement accompagné de pikliz.</p></div>
+        </article>
+        <article class="dish-card">
+          <div class="dish-photo">
+            <div style="width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:#e9dfc8;color:#172d25;font-weight:700;text-align:center;padding:16px">Vos photos ici</div>
+            <span>Suggestion</span>
+          </div>
+          <div class="dish-copy"><h3>Tassot de dinde</h3><p>Dinde marinée et frite, une proposition à confirmer avec la maison.</p></div>
+        </article>
+        <article class="dish-card">
+          <div class="dish-photo">
+            <div style="width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:#e9dfc8;color:#172d25;font-weight:700;text-align:center;padding:16px">Vos photos ici</div>
+            <span>Suggestion</span>
+          </div>
+          <div class="dish-copy"><h3>Poisson frit</h3><p>Poisson relevé aux épices haïtiennes, selon la préparation du restaurant.</p></div>
+        </article>
+        <article class="dish-card">
+          <div class="dish-photo">
+            <div style="width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:#e9dfc8;color:#172d25;font-weight:700;text-align:center;padding:16px">Vos photos ici</div>
+            <span>Tradition</span>
+          </div>
+          <div class="dish-copy"><h3>Diri djon djon</h3><p>Riz aux champignons noirs, une spécialité emblématique d’Haïti.</p></div>
+        </article>
+      </div>
+      <div class="menu-note"><strong>À valider avec Saveur Unique :</strong> disponibilité des plats, recettes, accompagnements, prix et photographies officielles. Aucune tarification n’a été inventée dans cette maquette.</div>
+    </section>
+
+    <section class="about-band" id="maison">
+      <div class="about-inner">
+        <div class="about-art">
+          <div style="width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:#e9dfc8;color:#172d25;font-weight:700;text-align:center;padding:16px">Vos photos ici</div>
+        </div>
+        <div class="about-copy">
+          <span class="section-kicker">L’esprit de la cuisine</span>
+          <h2>Les saveurs haïtiennes à l’honneur.</h2>
+          <p>Viandes, fruits de mer et choix végétariens : le site actuel présente une cuisine qui souhaite rejoindre différentes envies. Cette nouvelle présentation mettrait davantage les plats et les informations pratiques en valeur.</p>
+          <div class="food-tags"><span>Spécialités haïtiennes</span><span>Viandes</span><span>Fruits de mer</span><span>Options végétariennes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-panel" aria-label="Commander ou appeler">
+      <div class="cta-copy"><small>Une envie de cuisine haïtienne ?</small><h2>Saveur Unique vous attend à Montréal-Nord.</h2></div>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="https://order.online/business/~11427595/" target="_blank" rel="noopener">Commander en ligne ↗</a>
+        <a class="btn btn-light" href="tel:+15145863232">Appeler</a>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-heading">
+        <span class="section-kicker">À proximité</span>
+        <h2>Nous trouver</h2>
+        <p>Pour une question ou pour vous rendre au restaurant, retrouvez ici les coordonnées affichées sur le site actuel.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Saveur Unique</h3>
+          <p>Montréal-Nord, Québec, Canada</p>
+          <div class="contact-line"><span class="contact-icon" aria-hidden="true">⌖</span><span><small>Adresse</small><b>10213, boulevard Pie-IX<br>Montréal-Nord, QC H1H 3Z5</b></span></div>
+          <div class="contact-line"><span class="contact-icon" aria-hidden="true">☎</span><span><small>Téléphone</small><a href="tel:+15145863232">514 586-3232</a></span></div>
+          <div class="contact-line"><span class="contact-icon" aria-hidden="true">✉</span><span><small>Courriel</small><a href="mailto:saveurunique3@gmail.com">saveurunique3@gmail.com</a></span></div>
+        </div>
+        <div class="map-card">
+          <div class="map-decoration" aria-hidden="true"></div>
+          <span class="map-pin" aria-hidden="true">⌖</span>
+          <div><small>Votre destination</small><h3>Montréal-Nord</h3><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=10213+Boulevard+Pie-IX+Montreal-Nord+QC+H1H+3Z5+Canada" target="_blank" rel="noopener">Voir l’itinéraire ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="footer-brand">Saveur Unique</div><div style="font-size:10px">Le goût d’Haïti à Montréal-Nord.</div></div>
+      <div class="footer-meta">Concept de site vitrine préparé par <a href="https://vitrinlakay.netlify.app/" target="_blank" rel="noopener">Vitrin Lakay</a><br>Maquette non officielle · Non affiliée au restaurant</div>
+    </div>
+    <div class="legal-note">Maquette de présentation : les photos, les plats, leur disponibilité et leur description sont à fournir ou à confirmer par le restaurant.</div>
+  </footer>
+</body>
+</html>
